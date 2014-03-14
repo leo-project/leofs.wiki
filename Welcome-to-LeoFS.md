@@ -1,6 +1,3 @@
-Welcome to LeoFS
-=================
-
 Overview
 --------
 
