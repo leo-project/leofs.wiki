@@ -1,4 +1,10 @@
 # Template of an issue report
+## Purpose
+- What purpose of LeoFS do you use?
+    - Test
+    - Production
+    - Others
+
 ## Environments
 - What version of LeoFS are you using?
 - What version of Erlang are you using?
