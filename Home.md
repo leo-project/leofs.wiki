@@ -1,7 +1,10 @@
-LeoFS - The Lion of Storage Systems
-===================================
+# <a href="http://leo-project.net/leofs/" target="_blank">LeoFS</a> - A Storage System for a <a href="https://en.wikipedia.org/wiki/Data_lake" target="_blank">Data Lake</a> and the Web
+
+[![Join the chat at https://gitter.im/leo-project/leofs](https://badges.gitter.im/leo-project/leofs.svg)](https://gitter.im/leo-project/leofs?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) [![Release](https://img.shields.io/badge/release-v1.3.0-green.svg?style=flat)](https://github.com/leo-project/leofs/releases/tag/1.3.0)
 
 ![LeoFS Logo](http://leo-project.net/leofs/docs/_static/leofs-logo-small.png)
+
+## Overview
 
 LeoFS is a highly available, distributed, eventually consistent object/blob store.
 If you are searching a storage system that is able to store huge amount and various kind of files such as photo, movie, log data and so on, LeoFS is suitable for that.
@@ -12,6 +15,8 @@ LeoFS is supporting the following features:
   * **S3-API Support**
       * LeoFS is an Amazon S3 compatible storage system.
       * Switch to LeoFS to decrease your cost from more expensive public-cloud solutions.
+  * **REST-API Support**
+      * To easily access LeoFS with [REST-API](http://leo-project.net/leofs/docs/rest_api/rest_api.html)
   * **NFS Support**
       * NFS support was provided from LeoFS v1.1, the current status of which is beta.
 * **Large Object Support**
@@ -21,15 +26,26 @@ LeoFS is supporting the following features:
   * LeoFS's cluster can be viewed as ONE-HUGE storage. It consists of a set of loosely connected nodes.
   * We can build a global scale storage system with easy operations
 
-We can access LeoFS server using <a target="_blank" href="http://www.leofs.org/docs/s3_client.html">S3 clients and S3 client libries of each programming language</a>.
+## Architecture
 
-Slide
--------
+![leofs-architecture-1](http://leo-project.net/leofs/docs/_images/leofs-architecture.0012.jpg)
+
+LeoFS consists of 3 applications - [LeoFS Storage](https://github.com/leo-project/leo_storage), [LeoFS Gateway](https://github.com/leo-project/leo_gateway) and [LeoFS Manager](https://github.com/leo-project/leo_manager) which depend on Erlang.
+
+[LeoFS Gateway](https://github.com/leo-project/leo_gateway) handles http-request and http-response from any clients when using REST-API OR S3-API. Also, it is already built in the object-cache mechanism (memory and disk cache).
+
+[LeoFS Storage](https://github.com/leo-project/leo_storage) handles GET, PUT and DELETE objects as well as metadata. Also, it has replicator, recoverer and queueing mechanism in order to keep running a storage node and realise eventual consistency.
+
+[LeoFS Manager](https://github.com/leo-project/leo_manager) always monitors LeoFS Gateway and LeoFS Storage nodes. The main monitoring status are Node status and RING’s checksum in order to realise to keep high availability and keep data consistency.
+
+We can access LeoFS server using <a target="_blank" href="http://leo-project.net/leofs/docs/s3api_client/s3_client.html">S3 clients and S3 client libries of each programming language</a>.
+
+
+## Slide
 
 The presentation - <a href="https://www.slideshare.net/rakutentech/scaling-and-high-performance-storage-system-leofs" title="Scaling and High Performance Storage System: LeoFS" target="_blank">Scaling and High Performance Storage System: LeoFS</a>  was given at Erlang User Conference 2014 in Stockholm on June 2014
 
-GOALs
--------
+## GOALs
 
 * LeoFS aims to provide all of 3-HIGHs as follow:
   * HIGH Reliability
@@ -41,29 +57,26 @@ GOALs
      * A lower cost than other storage
      * Provide easy management and easy operation
 
-Further Reference
--------------------
+## Further Reference
 
 * <a target="_blank" href="http://leo-project.net/leofs/docs/">LeoFS Documentation</a>.
 
 
-Build LeoFS with LeoFS Packages
--------------------------------
+## Build LeoFS with LeoFS Packages
 
 LeoFS packages have been already provided on the Web. You're able to easily install LeoFS on your environments.
 
 * LeoProject
     * <a target="_blank" href="http://leo-project.net/leofs/download.html">CentOS-7.0</a>
     * <a target="_blank" href="http://leo-project.net/leofs/download.html">CentOS-6.x</a>
-    * <a target="_blank" href="http://leo-project.net/leofs/download.html">13.10 and 14.04</a>
+    * <a target="_blank" href="http://leo-project.net/leofs/download.html">14.04 and later</a>
 * Community
     * <a target="_blank" href="http://www.freshports.org/databases/leofs">FreeBSD</a>
 
-<a target="_blank" href="http://leo-project.net/leofs/docs/getting_started.html">Here</a> is the installation manual.
+<a target="_blank" href="http://leo-project.net/leofs/docs/getting_started/getting_started.html">Here</a> is the installation manual.
 
 
-Build LeoFS From Source (For Developers)
-----------------------------------------
+## Build LeoFS From Source (For Developers)
 
 Here, we explain how to build LeoFS from source code.
 
@@ -84,18 +97,18 @@ Then, install Erlang.
 ##
 $ wget http://www.hpl.hp.com/research/linux/atomic_ops/download/libatomic_ops-7.2d.tar.gz
 $ tar xzvf libatomic_ops-7.2d.tar.gz
-$ cd libatomic_ops-7.2d
+$ cd libatomic_ops-7.2
 $ ./configure --prefix=/usr/local
 $ make
 $ sudo make install
 
 ##
-## 2. Install Erlang (17.4)
+## 2. Install Erlang (17.5)
 ##
-$ wget http://www.erlang.org/download/otp_src_17.4.tar.gz
-$ tar xzf otp_src_17.4.tar.gz
-$ cd otp_src_17.4
-$ ./configure --prefix=/usr/local/erlang/17.4 \
+$ wget http://www.erlang.org/download/otp_src_17.5.tar.gz
+$ tar xzf otp_src_17.5.tar.gz
+$ cd otp_src_17.5
+$ ./configure --prefix=/usr/local/erlang/17.5 \
               --enable-smp-support \
               --enable-m64-build \
               --enable-halfword-emulator \
@@ -114,7 +127,7 @@ $ sudo make install
 ##
 $ vi ~/.profile
     ## append the follows:
-    export ERL_HOME=/usr/local/erlang/17.4
+    export ERL_HOME=/usr/local/erlang/17.5
     export PATH=$PATH:$ERL_HOME/bin
 
 $ source ~/.profile
@@ -153,111 +166,138 @@ $ package/leo_manager_1/bin/leo_manager start
 $ package/leo_storage/bin/leo_storage start
 $ package/leo_gateway/bin/leo_gateway start
 $ ./leofs-adm status
-[System config]
-                System version : 1.0.0
-                    Cluster Id : leofs_1
-                         DC Id : dc_1
-                Total replicas : 1
-           # of successes of R : 1
-           # of successes of W : 1
-           # of successes of D : 1
- # of DC-awareness replicas    : 0
-                     ring size : 2^128
-             Current ring hash : 941f20fc
-                Prev ring hash : 000000-1
-[Multi DC replication settings]
-         max # of joinable DCs : 2
-            # of replicas a DC : 1
+ [System Confiuration]
+-----------------------------------+----------
+ Item                              | Value
+-----------------------------------+----------
+ Basic/Consistency level
+-----------------------------------+----------
+                    system version | 1.2.16
+                        cluster Id | leofs_1
+                             DC Id | dc_1
+                    Total replicas | 2
+          number of successes of R | 1
+          number of successes of W | 1
+          number of successes of D | 1
+ number of rack-awareness replicas | 0
+                         ring size | 2^128
+-----------------------------------+----------
+ Multi DC replication settings
+-----------------------------------+----------
+        max number of joinable DCs | 2
+           number of replicas a DC | 1
+-----------------------------------+----------
+ Manager RING hash
+-----------------------------------+----------
+                 current ring-hash | 3923d007
+                previous ring-hash | 3923d007
+-----------------------------------+----------
 
-[Node(s) state]
+ [State of Node(s)]
 -------+--------------------------+--------------+----------------+----------------+----------------------------
  type  |           node           |    state     |  current ring  |   prev ring    |          updated at
 -------+--------------------------+--------------+----------------+----------------+----------------------------
-  S    | storage_0@127.0.0.1      | attached     |                |                | 2014-04-16 10:09:59 +0900
+  S    | storage_0@127.0.0.1      | running      | 3923d007       | 3923d007       | 2015-10-30 09:44:11 +0900
+-------+--------------------------+--------------+----------------+----------------+----------------------------
 
 $ ./leofs-adm start
 OK
 
 $ ./leofs-adm status
-[System config]
-                System version : 1.0.0
-                    Cluster Id : leofs_1
-                         DC Id : dc_1
-                Total replicas : 1
-           # of successes of R : 1
-           # of successes of W : 1
-           # of successes of D : 1
- # of DC-awareness replicas    : 0
-                     ring size : 2^128
-             Current ring hash : 941f20fc
-                Prev ring hash : 941f20fc
-[Multi DC replication settings]
-         max # of joinable DCs : 2
-            # of replicas a DC : 1
+-----------------------------------+----------
+ Item                              | Value
+-----------------------------------+----------
+ Basic/Consistency level
+-----------------------------------+----------
+                    system version | 1.2.16
+                        cluster Id | leofs_1
+                             DC Id | dc_1
+                    Total replicas | 2
+          number of successes of R | 1
+          number of successes of W | 1
+          number of successes of D | 1
+ number of rack-awareness replicas | 0
+                         ring size | 2^128
+-----------------------------------+----------
+ Multi DC replication settings
+-----------------------------------+----------
+        max number of joinable DCs | 2
+           number of replicas a DC | 1
+-----------------------------------+----------
+ Manager RING hash
+-----------------------------------+----------
+                 current ring-hash | 3923d007
+                previous ring-hash | 3923d007
+-----------------------------------+----------
 
-[Node(s) state]
+ [State of Node(s)]
 -------+--------------------------+--------------+----------------+----------------+----------------------------
  type  |           node           |    state     |  current ring  |   prev ring    |          updated at
 -------+--------------------------+--------------+----------------+----------------+----------------------------
-  S    | storage_0@127.0.0.1      | running      | 941f20fc       | 941f20fc       | 2014-04-16 10:09:59 +0900
-  G    | gateway_0@127.0.0.1      | running      | 941f20fc       | 941f20fc       | 2014-04-16 10:09:59 +0900
+  S    | storage_0@127.0.0.1      | running      | 3923d007       | 3923d007       | 2015-10-30 09:44:11 +0900
+  G    | gateway_0@127.0.0.1      | running      | 3923d007       | 3923d007       | 2015-10-30 09:45:27 +0900
+-------+--------------------------+--------------+----------------+----------------+----------------------------
+
 
 ```
 
-Build a LeoFS Cluster
----------------------
+## Build a LeoFS Cluster
 
 You can easily build a LeoFS cluster.
 
-Please refer <a target="_blank" href="http://www.leofs.org/docs/getting_started.html#quick-start-2-cluster">here</a>.
+Please refer <a target="_blank" href="http://leo-project.net/leofs/docs/getting_started/getting_started_2.html">here</a>.
 
-Configure LeoFS
----------------
+## Configure LeoFS
 
-About the configuration of LeoFS, please refer <a target="_blank" href="http://www.leofs.org/docs/configuration.html">here</a>.
+About the configuration of LeoFS, please refer <a target="_blank" href="http://leo-project.net/leofs/docs/configuration/configuration.html">here</a>.
 
-Benchmarking
-------------
+## Benchmarking
 
 You can benchmark LeoFS with <a target="_blank" href="https://github.com/basho/basho_bench">Basho Bench</a>.
 
-<a target="_blank" href="http://www.leofs.org/docs/benchmark.html">Here</a> is a documentation to benchmark LeoFS.
+<a target="_blank" href="http://leo-project.net/leofs/docs/benchmark/benchmark.html">Here</a> is a documentation to benchmark LeoFS.
 
 
-Integration Test
-----------------
+## Integration Test
 
 We're able to easily check LeoFS with <a target="_blank" href="https://github.com/leo-project/leofs_test2">leofs_test</a> whether LeoFS has issues or not before getting installed LeoFS in your dev/staging/production environment(s).
 
 
-Milestones
------------
+## Milestones
+### Version 1
 
-* *DONE* - v1.0 (Nov 2013 - May 2014)
+* *DONE* - [v1.0](https://github.com/leo-project/leofs/releases/tag/1.0.2)
     * Multi Data Center Replication
     * Increase compatibility S3-APIs#5
         * Other bucket operations
-* *DONE* - v1.1
-    * NFS Support (Alpha)
+* *DONE* - [v1.1](https://github.com/leo-project/leofs/releases/tag/1.1.5)
+    * NFS v3 Support *(alpha)*
     * Improve Web GUI Console (Option)
-* *DONE* - v1.2
-    * NFS Support (Beta-1)
+* *DONE* - [v1.2](https://github.com/leo-project/leofs/releases/tag/1.2.22)
+    * NFS v3 Support *(beta)*
     * Watchdog
     * Auto-compaction
-* *On Going* - v1.4
-    * NFS Support (Beta-2)
-    * Improve performance of the list objects
-    * Improve Web GUI Console (Option)
+* *WIP* - v1.3
+    * NFS v3 Support *(stable)*
+        * NFS lock-option support
+    * Hinted Hand-off (v1.3.2)
     * Improve compatibility S3-APIs#6
-        * Objects Expiration into the bucket
-        * Versioning
+        * AWS Signature v4 support (v1.3.0)
+        * Custom Metadata Support (v1.3.1)
+
+### Version 2
 * v2.0
-    * NFS Support (for Production)
-    * QoS Support (Option)
-    * Erasure Coding
+    * NFS v3 Support *(stable)*
+        * Improve performance of the list objects, `the ls command`
+    * Erasure Code
+    * Improvement of the Multi Data Center Replication
+    * Object Encryption
+    * Searching objects by a custom-metadata
     * Improve compatibility S3-APIs#7
-
-
-## Sponsors
-
-LeoProject/LeoFS is sponsored by [Rakuten, Inc.](http://global.rakuten.com/corp/) and [Rakuten Institute of Technology](http://rit.rakuten.co.jp/).
+        * Objects Expiration into a Bucket
+        * Object Versioning
+    * Improve Web GUI console, <a href="https://github.com/leo-project/leo_center" target="_blank">LeoFS Center</a> *(option)*
+* v2.2
+    * NFS v4 Support
+    * Data Deduplication
+    * Improve compatibility S3-APIs#8
