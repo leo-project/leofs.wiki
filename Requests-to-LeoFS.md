@@ -5,7 +5,7 @@
 ## Requests from LeoFS members and users
 ### Non-functional Requirements
 #### TEST
-- [ ] Replaying live HTTP traffic of a production environment using [gor](https://github.com/buger/gor)
+- [ ] Replaying live HTTP traffic of a test/staging/production environment using [gor](https://github.com/buger/gor)
 - [ ] [Testing over 100 storage nodes](https://raw.githubusercontent.com/leo-project/leofs_concourse/develop/leofs-configurations-mmap.2.png) using Docker
 - [ ] [Testing out-of-order situation](https://raw.githubusercontent.com/leo-project/leofs_concourse/develop/leofs-configurations-mmap.2.png)
     - [ ] Cluster recovery test
