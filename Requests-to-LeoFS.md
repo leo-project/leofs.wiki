@@ -9,7 +9,7 @@
 - [ ] [Testing over 100 storage nodes](https://raw.githubusercontent.com/leo-project/leofs_concourse/develop/leofs-configurations-mmap.2.png) using Docker
 - [ ] [Testing out-of-order situation](https://raw.githubusercontent.com/leo-project/leofs_concourse/develop/leofs-configurations-mmap.2.png)
     - [ ] Cluster recovery test
-        - [ ] Rebalance (detach or attach node) with Loading
+        - [ ] Rebalance (detach or attach node) during R/W/D operation
     - [ ] Disk failure of a node/plural nodes into a LeoFS' cluster
     - [ ] Network failure of a node/plural nodes into a LeoFS' cluster
 
@@ -32,9 +32,9 @@
 		- [ ] Installation and system launch
 		- Others
 	- [ ] Irregular operation
-		- [ ] In the case of node down
-		- [ ] In the case of data-compaction
-		- [ ] In the case of attached/detached node(s)
+		- [ ] In the case of `node down`
+		- [ ] In the case of `data-compaction`
+		- [ ] In the case of `attached/detached node(s)`
 		- Others
 
 ### Functional Requirements
@@ -62,4 +62,4 @@
 
 ***
 
-- rev: 1 (Oct 6, 2016)
+- rev: 2 (Oct 7, 2016)
